@@ -6,9 +6,11 @@ import StudentInputForm from './components/StudentInputForm'
 import TrendsPanel from './components/TrendsPanel'
 import {
   fetchAssessmentQuestions,
+  fetchCurrentUser,
   fetchRecommendation,
   fetchRoleTrends,
   fetchSkillTrends,
+  getAuthToken,
   getPowerBIExportUrl,
   loginUser,
   registerUser,
@@ -50,8 +52,20 @@ export default function App() {
   )
 
   useEffect(() => {
-    setAuthToken('')
-    setUser(null)
+    const token = getAuthToken()
+    if (!token) return
+
+    fetchCurrentUser()
+      .then((response) => {
+        if (response?.user) {
+          setUser(response.user)
+        } else {
+          setAuthToken('')
+        }
+      })
+      .catch(() => {
+        setAuthToken('')
+      })
   }, [])
 
   useEffect(() => {
