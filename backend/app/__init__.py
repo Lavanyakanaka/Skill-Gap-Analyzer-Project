@@ -19,6 +19,14 @@ def create_app() -> Flask:
 
     app.register_blueprint(api_bp, url_prefix="/api")
 
+    @app.route("/")
+    def index():
+        return {
+            "status": "ok",
+            "message": "Skill Gap Analyzer API is running",
+            "healthCheck": "/api/health"
+        }
+
     with app.app_context():
         db.create_all()
 
